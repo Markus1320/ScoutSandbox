@@ -1,0 +1,13 @@
+# Node
+node_modules/
+
+# Maven / Java
+target/
+
+# IntelliJ (personal settings, not shared)
+.idea/
+*.iml
+out/
+
+# OS
+Thumbs.db
