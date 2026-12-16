@@ -5,9 +5,7 @@ export const assignTeam: Block<TicketDraft, AssignedTicket> = {
     name: 'assignTeam',
     async run(input: TicketDraft): Promise<AssignedTicket> {
         return {
-            title: input.title,
-            priority: input.priority,
-            email: input.email,
+            ... input,
             team: decideTeam(input.priority),
         }
     },
@@ -18,5 +16,5 @@ function decideTeam(input: Priority): Team {
         return "escalation";
     }
 
-    return "supported";
+    return "support";
 }

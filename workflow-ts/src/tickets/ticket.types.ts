@@ -12,5 +12,5 @@ export interface TicketDraft {
     email: string;
 }
 
-export type Team = "supported" | "escalation";
+export type Team = "support" | "escalation";
 export type AssignedTicket = TicketDraft & { team: Team };
