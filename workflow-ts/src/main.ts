@@ -1,38 +1,46 @@
-import type {RawTicketInput, AssignedTicket} from "./tickets/ticket.types";
-import {ticketWorkflow} from "./tickets/ticketWorkflow";
+import type {Block} from "./blocks/block";
+import {runSafe} from "./blocks/result";
+import type {AssignedTicket, RawTicketInput} from "./tickets/ticket.types";
+import {createTicketWorkflow} from "./tickets/ticketWorkflow";
+import {createTicketInCrm} from "./tickets/blocks/createTicketInCrm";
+import {withRetry} from "./blocks/retry";
 
 async function main() {
 
-    const validExampleInput: RawTicketInput = {
+    const strictWorkflow = createTicketWorkflow({escalationThreshold: 3})
+    const defaultWorkflow = createTicketWorkflow({escalationThreshold: 4})
+
+    const validExampleInput = {
         title: " Login Broken ",
-        priority: "4",
+        priority: "3",
         email: "Anna@example.com"
     };
-
-    console.log(validExampleInput);
-
-    try {
-        const validExampleOutput: AssignedTicket = await ticketWorkflow.run(validExampleInput);
-        console.log(validExampleOutput);
-    } catch (error) {
-        console.error(error instanceof Error ? error.message : error);
-    }
-
-    const invalidExampleInput: RawTicketInput = {
+    const invalidExampleInput = {
         title: " Login Broken ",
         priority: "9",
         email: "Anna@example.com"
     };
 
-    console.log(invalidExampleInput);
+    await runTicketExample(validExampleInput, strictWorkflow);
+    await runTicketExample(validExampleInput, defaultWorkflow);
 
-    try {
-        const invalidExampleOutput: AssignedTicket = await ticketWorkflow.run(invalidExampleInput);
-        console.log(invalidExampleOutput);
-    } catch (error) {
-        console.error(error instanceof Error ? error.message : error);
+    await runTicketExample(invalidExampleInput, strictWorkflow);
+
+    const retryFlakyBlock = withRetry(createTicketInCrm, 3);
+    console.log(await retryFlakyBlock.run("Success"));
+}
+
+async function runTicketExample(input: RawTicketInput, ticketWorkflow: Block<RawTicketInput, AssignedTicket>): Promise<void> {
+    console.log("Input:")
+    console.log(input)
+
+    console.log("Output:")
+    const result = await runSafe(ticketWorkflow, input);
+    if(result.ok) {
+        console.log(result.value)
+    } else {
+        console.error(`Block <${result.blockName}> failed: ${result.error}`);
     }
-
 }
 
 main();
