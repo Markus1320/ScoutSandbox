@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Setup local dev database" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="org.eclipse.scout.apps.helloscoutjs.db.setup.DbSetup" />
+    <module name="helloscoutjs.db" />
+    <option name="VM_PARAMETERS" value="-Dscout.jandex.rebuild=true -Dconfig.properties=&quot;$MODULE_DIR$/../helloscoutjs.app.dev/src/main/resources/dev.db.config.properties&quot; -Dpersistence.sql.jdbc.mapping.name=&quot;jdbc:derby:$MODULE_DIR$/../helloscoutjs.app.dev/db;create=true&quot;" />
+    <option name="WORKING_DIRECTORY" value="$MODULE_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

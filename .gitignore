@@ -12,6 +12,6 @@ out/
 # OS
 Thumbs.db
 
-# Scout: local dev database
-helloscoutjs/helloscoutjs.app.dev/db/
+# Scout: local dev databases, in any Scout project in this repo
+**/*.app.dev/db/
 derby.log

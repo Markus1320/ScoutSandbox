@@ -1,0 +1,12 @@
+{
+  "name": "@helloscoutjs/root",
+  "version": "1.0.0-snapshot",
+  "private": true,
+  "scripts": {
+    "pnpm-install": "pnpx @eclipse-scout/releng@~26.2.0 install"
+  },
+  "dependencies": {
+    "eslint": "9.39.2",
+    "@eclipse-scout/eslint-config": "26.2.15"
+  }
+}
