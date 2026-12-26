@@ -7,6 +7,7 @@ package org.eclipse.scout.apps.helloscoutjs.persistence;
 import java.util.Arrays;
 import java.util.List;
 
+import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Customer;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Person;
 import org.jooq.Catalog;
 import org.jooq.Table;
@@ -20,35 +21,41 @@ import org.jooq.impl.SchemaImpl;
 @SuppressWarnings({ "all", "unchecked", "rawtypes", "this-escape" })
 public class Schema extends SchemaImpl {
 
-  private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-  /**
-   * The reference instance of <code>Schema</code>
-   */
-  public static final Schema SCHEMA = new Schema();
+    /**
+     * The reference instance of <code>Schema</code>
+     */
+    public static final Schema SCHEMA = new Schema();
 
-  /**
-   * The table <code>Schema.person</code>.
-   */
-  public final Person PERSON = Person.PERSON;
+    /**
+     * The table <code>Schema.customer</code>.
+     */
+    public final Customer CUSTOMER = Customer.CUSTOMER;
 
-  /**
-   * No further instances allowed
-   */
-  private Schema() {
-    super(DSL.name("Schema"), null, DSL.comment(""));
-  }
+    /**
+     * The table <code>Schema.person</code>.
+     */
+    public final Person PERSON = Person.PERSON;
+
+    /**
+     * No further instances allowed
+     */
+    private Schema() {
+        super(DSL.name("Schema"), null, DSL.comment(""));
+    }
 
 
-  @Override
-  public Catalog getCatalog() {
-    return DefaultCatalog.DEFAULT_CATALOG;
-  }
+    @Override
+    public Catalog getCatalog() {
+        return DefaultCatalog.DEFAULT_CATALOG;
+    }
 
-  @Override
-  public final List<Table<?>> getTables() {
-    return Arrays.asList(
-      Person.PERSON
-    );
-  }
+    @Override
+    public final List<Table<?>> getTables() {
+        return Arrays.asList(
+            Customer.CUSTOMER,
+            Person.PERSON
+        );
+    }
 }

@@ -4,7 +4,9 @@
 package org.eclipse.scout.apps.helloscoutjs.persistence;
 
 
+import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Customer;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Person;
+import org.eclipse.scout.apps.helloscoutjs.persistence.tables.records.CustomerRecord;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.records.PersonRecord;
 import org.jooq.TableField;
 import org.jooq.UniqueKey;
@@ -19,9 +21,10 @@ import org.jooq.impl.Internal;
 @SuppressWarnings({ "all", "unchecked", "rawtypes", "this-escape" })
 public class Keys {
 
-  // -------------------------------------------------------------------------
-  // UNIQUE and PRIMARY KEY definitions
-  // -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // UNIQUE and PRIMARY KEY definitions
+    // -------------------------------------------------------------------------
 
-  public static final UniqueKey<PersonRecord> PERSON_PK = Internal.createUniqueKey(Person.PERSON, DSL.name("person_pk"), new TableField[] { Person.PERSON.PERSON_ID }, true);
+    public static final UniqueKey<CustomerRecord> CUSTOMER_PK = Internal.createUniqueKey(Customer.CUSTOMER, DSL.name("customer_pk"), new TableField[] { Customer.CUSTOMER.CUSTOMER_ID }, true);
+    public static final UniqueKey<PersonRecord> PERSON_PK = Internal.createUniqueKey(Person.PERSON, DSL.name("person_pk"), new TableField[] { Person.PERSON.PERSON_ID }, true);
 }

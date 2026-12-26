@@ -1,0 +1,15 @@
+POST http://localhost:8084/api/customers/
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{ "_type": "helloscoutjs.Customer", "email": "info@acme.example", "city": "Düsseldorf" }
+
+###
+
+POST http://localhost:8084/api/customers/list
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{ "_type": "helloscoutjs.CustomerRestriction" }
+
+
