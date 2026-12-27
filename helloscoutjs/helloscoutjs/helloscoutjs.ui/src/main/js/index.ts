@@ -13,6 +13,13 @@ export * from './person/PersonRestClient';
 export * from './person/PersonRestrictionDo';
 export * from './person/PersonSearchForm';
 export * from './person/PersonTablePage';
+export * from './customer/CustomerDo';
+export * from './customer/CustomerForm';
+export * from './customer/CustomerResponse';
+export * from './customer/CustomerRestClient';
+export * from './customer/CustomerRestrictionDo';
+export * from './customer/CustomerSearchForm';
+export * from './customer/CustomerTablePage';
 
 import * as self from './index';
 export default self;

@@ -82,7 +82,6 @@ public class CustomerRepository extends AbstractRepository<Customer, CustomerRec
   @Override
   protected DoEntityBeanMappings<CustomerDo, CustomerRecord> mappings() {
     return new DoEntityBeanMappings<CustomerDo, CustomerRecord>().with(CustomerDo::id, CustomerRecord::getCustomerId)
-      .with(CustomerDo::id, CustomerRecord::getCustomerId, CustomerRecord::setCustomerId)
       .with(CustomerDo::name, CustomerRecord::getName, CustomerRecord::setName)
       .with(CustomerDo::email, CustomerRecord::getEmail, CustomerRecord::setEmail)
       .with(CustomerDo::city, CustomerRecord::getCity, CustomerRecord::setCity);

@@ -1,5 +1,5 @@
 import {Outline, OutlineModel} from '@eclipse-scout/core';
-import {PersonTablePage} from '../index';
+import {CustomerTablePage, PersonTablePage} from '../index';
 
 export default (): OutlineModel => ({
   id: 'helloscoutjs.DataOutline',
@@ -8,6 +8,9 @@ export default (): OutlineModel => ({
   nodes: [
     {
       objectType: PersonTablePage
+    },
+    {
+      objectType: CustomerTablePage
     }
   ]
 });
