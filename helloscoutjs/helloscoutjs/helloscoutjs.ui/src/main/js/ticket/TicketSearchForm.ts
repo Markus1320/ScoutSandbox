@@ -12,7 +12,7 @@ export class TicketSearchForm extends Form {
   override exportData(): TicketRestrictionDo {
     return scout.create(TicketRestrictionDo, {
       title: this.widget('TitleField').value,
-      customer: this.widget('CustomerField').value
+      customerId: this.widget('CustomerField').value
     });
   }
 }

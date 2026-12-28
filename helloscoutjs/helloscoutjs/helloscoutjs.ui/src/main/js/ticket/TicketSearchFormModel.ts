@@ -1,4 +1,5 @@
-import {FormModel, GroupBox, ResetMenu, SearchMenu, StringField} from '@eclipse-scout/core';
+import {FormModel, GroupBox, ResetMenu, SearchMenu, SmartField, StringField} from '@eclipse-scout/core';
+import {CustomerLookupCall} from '../index';
 
 export default (): FormModel => ({
   rootGroupBox: {
@@ -14,13 +15,14 @@ export default (): FormModel => ({
             id: 'TitleField',
             objectType: StringField,
             maxLength: 200,
-            label: '${textKey:Name}'
+            label: '${textKey:Title}'
           },
           {
             id: 'CustomerField',
-            objectType: StringField,
+            objectType: SmartField<string>,
             maxLength: 200,
-            label: '${textKey:City}'
+            lookupCall: CustomerLookupCall,
+            label: '${textKey:Customer}'
           }
         ]
       }
@@ -46,7 +48,7 @@ export type TicketSearchFormWidgetMap = {
   'MainBox': GroupBox;
   'DetailBox': GroupBox;
   'TitleField': StringField;
-  'CustomerField': StringField;
+  'CustomerField': SmartField<string>;
   'SearchMenu': SearchMenu;
   'ResetMenu': ResetMenu;
 };

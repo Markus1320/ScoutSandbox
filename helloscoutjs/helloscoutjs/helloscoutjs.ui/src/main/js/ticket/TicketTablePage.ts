@@ -1,5 +1,12 @@
 import {EventHandler, InitModelOf, MessageBox, MessageBoxes, ObjectOrModel, PageWithTable, PageWithTableModel, scout, Table, TableRow} from '@eclipse-scout/core';
-import {DataChangeEvent, TicketDo, TicketForm, TicketRestClient, TicketRestrictionDo} from '../index';
+import {
+  CustomerRestClient,
+  DataChangeEvent,
+  TicketDo,
+  TicketForm,
+  TicketRestClient,
+  TicketRestrictionDo
+} from '../index';
 import TicketTablePageModel, {TicketTablePageTable} from './TicketTablePageModel';
 
 export class TicketTablePage extends PageWithTable {
@@ -36,7 +43,7 @@ export class TicketTablePage extends PageWithTable {
   }
 
   protected _onDataChange(event: DataChangeEvent) {
-    if (event.dataType === TicketRestClient.DATA_TYPE) {
+    if (event.dataType === TicketRestClient.DATA_TYPE || event.dataType == CustomerRestClient.DATA_TYPE) {
       this.reloadPage();
     }
   }
