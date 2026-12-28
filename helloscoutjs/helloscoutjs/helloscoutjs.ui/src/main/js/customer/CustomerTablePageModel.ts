@@ -26,11 +26,6 @@ export default (): PageWithTableModel => ({
         objectType: Column,
         text: '${textKey:City}',
         width: 200
-      },
-      {
-        id: 'Id',
-        objectType: Column,
-        displayable: false,
       }
     ],
     menus: [

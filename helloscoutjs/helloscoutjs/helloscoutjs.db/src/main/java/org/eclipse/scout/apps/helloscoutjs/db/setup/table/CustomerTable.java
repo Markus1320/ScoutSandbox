@@ -1,11 +1,13 @@
 package org.eclipse.scout.apps.helloscoutjs.db.setup.table;
 
 import org.eclipse.scout.apps.helloscoutjs.db.setup.AbstractTable;
+import org.eclipse.scout.rt.platform.Order;
 import org.jooq.impl.DSL;
 import org.jooq.impl.SQLDataType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Order(1000)
 public class CustomerTable extends AbstractTable {
 
   public static final String TABLE = "customer";

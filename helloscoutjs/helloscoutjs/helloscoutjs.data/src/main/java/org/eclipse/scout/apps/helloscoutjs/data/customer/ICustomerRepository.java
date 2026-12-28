@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 @ApplicationScoped
 public interface ICustomerRepository {
 
-  void store(String id, CustomerDo person);
+  void store(String id, CustomerDo customer);
 
   Stream<CustomerDo> list(CustomerRestrictionDo restrictions, int numberOfRows);
 
@@ -16,5 +16,5 @@ public interface ICustomerRepository {
 
   int remove(String id);
 
-  CustomerDo create(CustomerDo person);
+  CustomerDo create(CustomerDo customer);
 }

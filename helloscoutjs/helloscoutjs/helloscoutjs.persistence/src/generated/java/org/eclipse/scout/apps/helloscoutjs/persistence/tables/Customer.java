@@ -8,12 +8,17 @@ import java.util.Collection;
 
 import org.eclipse.scout.apps.helloscoutjs.persistence.Keys;
 import org.eclipse.scout.apps.helloscoutjs.persistence.Schema;
+import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Ticket.TicketPath;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.records.CustomerRecord;
 import org.jooq.Condition;
 import org.jooq.Field;
+import org.jooq.ForeignKey;
+import org.jooq.InverseForeignKey;
 import org.jooq.Name;
+import org.jooq.Path;
 import org.jooq.PlainSQL;
 import org.jooq.QueryPart;
+import org.jooq.Record;
 import org.jooq.SQL;
 import org.jooq.Stringly;
 import org.jooq.Table;
@@ -97,6 +102,39 @@ public class Customer extends TableImpl<CustomerRecord> {
         this(DSL.name("customer"), null);
     }
 
+    public <O extends Record> Customer(Table<O> path, ForeignKey<O, CustomerRecord> childPath, InverseForeignKey<O, CustomerRecord> parentPath) {
+        super(path, childPath, parentPath, CUSTOMER);
+    }
+
+    /**
+     * A subtype implementing {@link Path} for simplified path-based joins.
+     */
+    public static class CustomerPath extends Customer implements Path<CustomerRecord> {
+
+        private static final long serialVersionUID = 1L;
+        public <O extends Record> CustomerPath(Table<O> path, ForeignKey<O, CustomerRecord> childPath, InverseForeignKey<O, CustomerRecord> parentPath) {
+            super(path, childPath, parentPath);
+        }
+        private CustomerPath(Name alias, Table<CustomerRecord> aliased) {
+            super(alias, aliased);
+        }
+
+        @Override
+        public CustomerPath as(String alias) {
+            return new CustomerPath(DSL.name(alias), this);
+        }
+
+        @Override
+        public CustomerPath as(Name alias) {
+            return new CustomerPath(alias, this);
+        }
+
+        @Override
+        public CustomerPath as(Table<?> alias) {
+            return new CustomerPath(alias.getQualifiedName(), this);
+        }
+    }
+
     @Override
     public org.jooq.Schema getSchema() {
         return aliased() ? null : Schema.SCHEMA;
@@ -105,6 +143,19 @@ public class Customer extends TableImpl<CustomerRecord> {
     @Override
     public UniqueKey<CustomerRecord> getPrimaryKey() {
         return Keys.CUSTOMER_PK;
+    }
+
+    private transient TicketPath _ticket;
+
+    /**
+     * Get the implicit to-many join path to the <code>Schema.ticket</code>
+     * table
+     */
+    public TicketPath ticket() {
+        if (_ticket == null)
+            _ticket = new TicketPath(this, null, Keys.TICKET_CUSTOMER_FK.getInverseKey());
+
+        return _ticket;
     }
 
     @Override

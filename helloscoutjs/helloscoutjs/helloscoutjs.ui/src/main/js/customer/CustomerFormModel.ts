@@ -1,4 +1,4 @@
-import {CancelMenu, CheckBoxField, FormModel, GroupBox, NumberField, OkMenu, StringField} from '@eclipse-scout/core';
+import {CancelMenu, FormModel, GroupBox, OkMenu, StringField} from '@eclipse-scout/core';
 
 export default (): FormModel => ({
   displayHint: 'view',
@@ -55,7 +55,6 @@ export type CustomerFormWidgetMap = {
   'MainBox': GroupBox;
   'DetailBox': GroupBox;
   'NameField': StringField;
-  'IdField': StringField;
   'EmailField': StringField;
   'CityField': StringField;
   'OkMenu': OkMenu;

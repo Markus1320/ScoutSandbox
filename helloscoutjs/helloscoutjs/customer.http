@@ -2,7 +2,7 @@ POST http://localhost:8084/api/customers/
 Content-Type: application/json
 X-Requested-With: XMLHttpRequest
 
-{ "_type": "helloscoutjs.Customer", "email": "info@acme.example", "city": "Düsseldorf" }
+{ "_type": "helloscoutjs.Customer", "name": "ACME", "email": "info@acme.example", "city": "Düsseldorf" }
 
 ###
 
@@ -11,5 +11,27 @@ Content-Type: application/json
 X-Requested-With: XMLHttpRequest
 
 { "_type": "helloscoutjs.CustomerRestriction" }
+
+###
+
+POST http://localhost:8084/api/tickets/
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{
+  "_type": "helloscoutjs.Ticket",
+  "title": "Login broken",
+  "status": "waiting",
+  "priority": "High",
+  "customerId": "f40648dd-e18c-4a80-8eb4-17ce38e3509c"
+}
+
+###
+
+POST http://localhost:8084/api/tickets/list
+Content-Type: application/json
+X-Requested-With: XMLHttpRequest
+
+{ "_type": "helloscoutjs.TicketRestriction" }
 
 

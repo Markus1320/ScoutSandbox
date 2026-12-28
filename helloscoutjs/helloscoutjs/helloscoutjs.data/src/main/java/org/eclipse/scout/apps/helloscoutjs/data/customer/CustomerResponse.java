@@ -16,15 +16,15 @@ public class CustomerResponse extends DoEntity {
     return doList("items");
   }
 
-  public CustomerResponse withItem(CustomerDo person) {
-    items().get().add(person);
+  public CustomerResponse withItem(CustomerDo customer) {
+    items().get().add(customer);
     return this;
   }
 
-  public CustomerResponse withItems(Stream<CustomerDo> persons) {
+  public CustomerResponse withItems(Stream<CustomerDo> customers) {
     items().clear();
     List<CustomerDo> customerDos = items().get();
-    persons.forEachOrdered(customerDos::add);
+    customers.forEachOrdered(customerDos::add);
     return this;
   }
 
