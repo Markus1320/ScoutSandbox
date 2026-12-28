@@ -20,6 +20,16 @@ export * from './customer/CustomerRestClient';
 export * from './customer/CustomerRestrictionDo';
 export * from './customer/CustomerSearchForm';
 export * from './customer/CustomerTablePage';
+export * from './customer/CustomerLookupCall';
+export * from './ticket/TicketDo';
+export * from './ticket/TicketForm';
+export * from './ticket/TicketResponse';
+export * from './ticket/TicketRestClient';
+export * from './ticket/TicketRestrictionDo';
+export * from './ticket/TicketSearchForm';
+export * from './ticket/TicketTablePage';
+export * from './ticket/TicketPriorityLookupCall';
+export * from './ticket/TicketStatusLookupCall';
 
 import * as self from './index';
 export default self;

@@ -38,7 +38,7 @@ public class CustomerRepository extends AbstractRepository<Customer, CustomerRec
 
   @Override
   public Stream<CustomerDo> list(CustomerRestrictionDo restrictions, int numberOfRows) {
-    Customer customerTab = Customer.CUSTOMER.as("p");
+    Customer customerTab = Customer.CUSTOMER.as("c");
     Condition nameRestriction = StringUtility.hasText(restrictions.getName())
       ? customerTab.NAME.likeIgnoreCase('%' + restrictions.getName() + '%')
       : noCondition();

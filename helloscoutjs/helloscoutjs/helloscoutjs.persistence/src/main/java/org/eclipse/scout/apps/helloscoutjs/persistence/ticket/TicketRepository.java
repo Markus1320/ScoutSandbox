@@ -38,7 +38,7 @@ public class TicketRepository extends AbstractRepository<Ticket, TicketRecord, T
 
   @Override
   public Stream<TicketDo> list(TicketRestrictionDo restrictions, int numberOfRows) {
-    Ticket ticketTab = Ticket.TICKET.as("p");
+    Ticket ticketTab = Ticket.TICKET.as("t");
     Condition nameRestriction = StringUtility.hasText(restrictions.getTitle())
       ? ticketTab.TITLE.likeIgnoreCase('%' + restrictions.getTitle() + '%')
       : noCondition();

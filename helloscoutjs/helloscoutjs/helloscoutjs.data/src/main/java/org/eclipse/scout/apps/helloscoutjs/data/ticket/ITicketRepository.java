@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 @ApplicationScoped
 public interface ITicketRepository {
 
-  void store(String id, TicketDo person);
+  void store(String id, TicketDo ticket);
 
   Stream<TicketDo> list(TicketRestrictionDo restrictions, int numberOfRows);
 
@@ -16,5 +16,5 @@ public interface ITicketRepository {
 
   int remove(String id);
 
-  TicketDo create(TicketDo person);
+  TicketDo create(TicketDo ticket);
 }
