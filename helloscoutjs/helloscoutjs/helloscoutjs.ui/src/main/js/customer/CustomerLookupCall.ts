@@ -3,6 +3,15 @@ import {CustomerDo, CustomerRestClient, CustomerRestrictionDo} from '../index';
 
 export class CustomerLookupCall extends LookupCall<string> {
 
+  constructor() {
+    super();
+    this.batch = true;
+  }
+
+  protected override _getByKeys(keys: string[]): JQuery.Promise<LookupResult<string>> {
+    return this._search(scout.create(CustomerRestrictionDo, {ids: keys}))
+  }
+
   protected override _getAll(): JQuery.Promise<LookupResult<string>> {
     return this._search(scout.create(CustomerRestrictionDo));
   }

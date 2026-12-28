@@ -4,4 +4,5 @@ import {BaseDoEntity, typeName} from '@eclipse-scout/core';
 export class CustomerRestrictionDo extends BaseDoEntity {
   name: string;
   city: string;
+  ids: string[];
 }

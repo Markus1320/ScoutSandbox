@@ -2,8 +2,12 @@ package org.eclipse.scout.apps.helloscoutjs.data.customer;
 
 import jakarta.annotation.Generated;
 import org.eclipse.scout.rt.dataobject.DoEntity;
+import org.eclipse.scout.rt.dataobject.DoList;
 import org.eclipse.scout.rt.dataobject.DoValue;
 import org.eclipse.scout.rt.dataobject.TypeName;
+
+import java.util.Collection;
+import java.util.List;
 
 @TypeName("helloscoutjs.CustomerRestriction")
 public class CustomerRestrictionDo extends DoEntity {
@@ -14,6 +18,10 @@ public class CustomerRestrictionDo extends DoEntity {
 
     public DoValue<String> city() {
         return doValue("city");
+    }
+
+    public DoList<String> ids() {
+        return doList("ids");
     }
 
     /* **************************************************************************
@@ -40,5 +48,22 @@ public class CustomerRestrictionDo extends DoEntity {
     @Generated("DoConvenienceMethodsGenerator")
     public String getCity() {
         return city().get();
+    }
+
+    @Generated("DoConvenienceMethodsGenerator")
+    public CustomerRestrictionDo withIds(Collection<? extends String> ids) {
+        ids().updateAll(ids);
+        return this;
+    }
+
+    @Generated("DoConvenienceMethodsGenerator")
+    public CustomerRestrictionDo withIds(String... ids) {
+        ids().updateAll(ids);
+        return this;
+    }
+
+    @Generated("DoConvenienceMethodsGenerator")
+    public List<String> getIds() {
+        return ids().get();
     }
 }

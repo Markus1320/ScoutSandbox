@@ -45,10 +45,13 @@ public class CustomerRepository extends AbstractRepository<Customer, CustomerRec
     Condition cityRestriction = StringUtility.hasText(restrictions.getCity())
       ? customerTab.CITY.likeIgnoreCase('%' + restrictions.getCity() + '%')
       : noCondition();
+    Condition idRestriction = restrictions.getIds().isEmpty()
+      ? noCondition()
+      : customerTab.CUSTOMER_ID.in(restrictions.getIds());
     return jooq()
       .select()
       .from(customerTab)
-      .where(nameRestriction, cityRestriction)
+      .where(nameRestriction, cityRestriction, idRestriction)
       .limit(numberOfRows)
       .fetchStream()
       .map(r -> r.into(customerTab))
