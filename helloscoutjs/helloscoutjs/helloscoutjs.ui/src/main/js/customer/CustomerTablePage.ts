@@ -1,4 +1,4 @@
-import {EventHandler, InitModelOf, MessageBox, MessageBoxes, ObjectOrModel, PageWithTable, PageWithTableModel, scout, Table, TableRow} from '@eclipse-scout/core';
+import {EventHandler, InitModelOf, MessageBox, MessageBoxes, ObjectOrModel, PageWithTable, PageWithTableModel, scout, Table, TableRow, App} from '@eclipse-scout/core';
 import {DataChangeEvent, CustomerDo, CustomerForm, CustomerRestClient, CustomerRestrictionDo} from '../index';
 import CustomerTablePageModel, {CustomerTablePageTable} from './CustomerTablePageModel';
 
@@ -80,7 +80,7 @@ export class CustomerTablePage extends PageWithTable {
     MessageBoxes.openYesNo(this.session.desktop, this.session.text('DeleteConfirmationTextNoItemList'))
       .then(button => {
         if (button === MessageBox.Buttons.YES) {
-          scout.create(CustomerRestClient).remove(this._getSelectedCustomer().id);
+          scout.create(CustomerRestClient).remove(this._getSelectedCustomer().id).catch(error => App.get().errorHandler.handle(error));
         }
       });
   }

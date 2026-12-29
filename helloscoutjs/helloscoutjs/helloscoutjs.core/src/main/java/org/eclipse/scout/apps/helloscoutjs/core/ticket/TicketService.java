@@ -1,9 +1,12 @@
 package org.eclipse.scout.apps.helloscoutjs.core.ticket;
 
+import org.eclipse.scout.apps.helloscoutjs.data.customer.CustomerDo;
+import org.eclipse.scout.apps.helloscoutjs.data.customer.ICustomerRepository;
 import org.eclipse.scout.apps.helloscoutjs.data.ticket.TicketDo;
 import org.eclipse.scout.apps.helloscoutjs.data.ticket.TicketRestrictionDo;
 import org.eclipse.scout.apps.helloscoutjs.data.ticket.ITicketRepository;
 import org.eclipse.scout.rt.platform.BEANS;
+import org.eclipse.scout.rt.platform.exception.VetoException;
 import org.eclipse.scout.rt.platform.service.IService;
 
 import java.util.Optional;
@@ -42,8 +45,21 @@ public class TicketService implements IService {
   }
 
   protected TicketDo assertTicketDo(TicketDo ticket) {
-    assertTrue(hasText(assertNotNull(ticket).getTitle()));
-    assertTrue(hasText(assertNotNull(ticket).getCustomerId()));
+    String title = ticket.getTitle();
+    if(title == null || title.isBlank()) {
+      throw new VetoException("Please enter a title");
+    }
+
+    String customerId = ticket.getCustomerId();
+    if(customerId == null || customerId.isBlank()) {
+      throw new VetoException("Please enter a customer");
+    }
+
+    Optional<CustomerDo> customer = BEANS.get(ICustomerRepository.class).getById(customerId);
+    if(customer.isEmpty()) {
+      throw new VetoException("Please enter an existing customer");
+    }
+
     return ticket;
   }
 }

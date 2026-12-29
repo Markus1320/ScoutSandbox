@@ -43,7 +43,7 @@ export class TicketTablePage extends PageWithTable {
   }
 
   protected _onDataChange(event: DataChangeEvent) {
-    if (event.dataType === TicketRestClient.DATA_TYPE || event.dataType == CustomerRestClient.DATA_TYPE) {
+    if (event.dataType === TicketRestClient.DATA_TYPE || event.dataType === CustomerRestClient.DATA_TYPE) {
       this.reloadPage();
     }
   }
