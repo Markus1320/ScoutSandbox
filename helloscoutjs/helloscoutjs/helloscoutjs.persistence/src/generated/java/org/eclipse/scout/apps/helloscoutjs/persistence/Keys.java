@@ -5,10 +5,8 @@ package org.eclipse.scout.apps.helloscoutjs.persistence;
 
 
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Customer;
-import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Person;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Ticket;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.records.CustomerRecord;
-import org.eclipse.scout.apps.helloscoutjs.persistence.tables.records.PersonRecord;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.records.TicketRecord;
 import org.jooq.ForeignKey;
 import org.jooq.TableField;
@@ -30,7 +28,6 @@ public class Keys {
     // -------------------------------------------------------------------------
 
     public static final UniqueKey<CustomerRecord> CUSTOMER_PK = Internal.createUniqueKey(Customer.CUSTOMER, DSL.name("customer_pk"), new TableField[] { Customer.CUSTOMER.CUSTOMER_ID }, true);
-    public static final UniqueKey<PersonRecord> PERSON_PK = Internal.createUniqueKey(Person.PERSON, DSL.name("person_pk"), new TableField[] { Person.PERSON.PERSON_ID }, true);
     public static final UniqueKey<TicketRecord> TICKET_PK = Internal.createUniqueKey(Ticket.TICKET, DSL.name("ticket_pk"), new TableField[] { Ticket.TICKET.TICKET_ID }, true);
 
     // -------------------------------------------------------------------------

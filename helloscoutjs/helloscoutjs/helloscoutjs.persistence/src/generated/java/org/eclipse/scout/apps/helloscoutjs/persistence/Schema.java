@@ -8,7 +8,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Customer;
-import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Person;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Ticket;
 import org.jooq.Catalog;
 import org.jooq.Table;
@@ -35,11 +34,6 @@ public class Schema extends SchemaImpl {
     public final Customer CUSTOMER = Customer.CUSTOMER;
 
     /**
-     * The table <code>Schema.person</code>.
-     */
-    public final Person PERSON = Person.PERSON;
-
-    /**
      * The table <code>Schema.ticket</code>.
      */
     public final Ticket TICKET = Ticket.TICKET;
@@ -61,7 +55,6 @@ public class Schema extends SchemaImpl {
     public final List<Table<?>> getTables() {
         return Arrays.asList(
             Customer.CUSTOMER,
-            Person.PERSON,
             Ticket.TICKET
         );
     }

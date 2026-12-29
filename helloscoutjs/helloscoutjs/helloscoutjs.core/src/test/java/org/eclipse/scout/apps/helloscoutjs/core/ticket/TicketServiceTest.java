@@ -1,6 +1,5 @@
 package org.eclipse.scout.apps.helloscoutjs.core.ticket;
 
-import org.eclipse.scout.apps.helloscoutjs.core.customer.CustomerService;
 import org.eclipse.scout.apps.helloscoutjs.data.customer.CustomerDo;
 import org.eclipse.scout.apps.helloscoutjs.data.customer.ICustomerRepository;
 import org.eclipse.scout.apps.helloscoutjs.data.ticket.ITicketRepository;

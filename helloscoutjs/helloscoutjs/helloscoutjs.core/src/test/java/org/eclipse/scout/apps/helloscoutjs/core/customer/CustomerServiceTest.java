@@ -1,6 +1,5 @@
 package org.eclipse.scout.apps.helloscoutjs.core.customer;
 
-import org.eclipse.scout.apps.helloscoutjs.core.ticket.TicketService;
 import org.eclipse.scout.apps.helloscoutjs.data.customer.CustomerDo;
 import org.eclipse.scout.apps.helloscoutjs.data.customer.ICustomerRepository;
 import org.eclipse.scout.apps.helloscoutjs.data.ticket.ITicketRepository;
@@ -13,9 +12,7 @@ import org.eclipse.scout.rt.testing.platform.runner.PlatformTestRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.Assert.assertThrows;
 import static org.mockito.Mockito.*;
@@ -58,6 +55,6 @@ public class CustomerServiceTest {
 
     BEANS.get(CustomerService.class).remove("abc");
 
-    verify(m_customerRepo).remove(any());
+    verify(m_customerRepo).remove("abc");
   }
 }

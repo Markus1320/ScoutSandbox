@@ -5,7 +5,6 @@ package org.eclipse.scout.apps.helloscoutjs.persistence;
 
 
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Customer;
-import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Person;
 import org.eclipse.scout.apps.helloscoutjs.persistence.tables.Ticket;
 
 
@@ -19,11 +18,6 @@ public class Tables {
      * The table <code>Schema.customer</code>.
      */
     public static final Customer CUSTOMER = Customer.CUSTOMER;
-
-    /**
-     * The table <code>Schema.person</code>.
-     */
-    public static final Person PERSON = Person.PERSON;
 
     /**
      * The table <code>Schema.ticket</code>.
