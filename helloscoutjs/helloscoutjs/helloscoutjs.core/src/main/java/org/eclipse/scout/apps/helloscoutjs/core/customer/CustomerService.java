@@ -35,7 +35,6 @@ public class CustomerService implements IService {
   }
 
   public int remove(String id) {
-    //TODO add validation and business logic here
     TicketRestrictionDo restriction = new TicketRestrictionDo().withCustomerId(id);
     long ticketCount = BEANS.get(ITicketRepository.class)
       .list(restriction, 1)
@@ -54,11 +53,13 @@ public class CustomerService implements IService {
   }
 
   protected CustomerDo assertCustomerDo(CustomerDo customer) {
+    assertNotNull(customer);
+
     String name = customer.getName();
     if(name == null || name.isBlank()) {
       throw new VetoException("Please enter a name.");
     }
-    assertTrue(hasText(assertNotNull(customer).getName()));
+
     return customer;
   }
 }

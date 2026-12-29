@@ -45,6 +45,8 @@ public class TicketService implements IService {
   }
 
   protected TicketDo assertTicketDo(TicketDo ticket) {
+    assertNotNull(ticket);
+
     String title = ticket.getTitle();
     if(title == null || title.isBlank()) {
       throw new VetoException("Please enter a title");
