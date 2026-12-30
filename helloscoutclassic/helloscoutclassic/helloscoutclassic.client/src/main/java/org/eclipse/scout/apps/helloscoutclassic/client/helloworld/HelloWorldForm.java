@@ -80,6 +80,24 @@ public class HelloWorldForm extends AbstractForm {
           return false;
         }
       }
+
+      @Order(2000)
+      public class TextField extends AbstractStringField {
+        @Override
+        protected int getConfiguredGridW() {
+          return 2;
+        }
+
+        @Override
+        protected String getConfiguredLabel() {
+          return TEXTS.get("Text");
+        }
+
+        @Override
+        protected boolean getConfiguredEnabled() {
+          return false;
+        }
+      }
     }
   }
 

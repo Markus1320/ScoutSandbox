@@ -15,6 +15,7 @@ public class HelloWorldService implements IHelloWorldService {
     StringBuilder msg = new StringBuilder();
     msg.append("Hello ").append(User.currentUserId()).append('!');
     input.getMessage().setValue(msg.toString());
+    input.getText().setValue("This text also comes from the server");
     return input;
   }
 }
