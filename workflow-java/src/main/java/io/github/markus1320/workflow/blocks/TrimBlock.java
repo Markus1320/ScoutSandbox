@@ -1,6 +1,6 @@
 package io.github.markus1320.workflow.blocks;
 
-public class TrimBlocks implements Block<String, String> {
+public class TrimBlock implements Block<String, String> {
 
     @Override
     public String name() {
