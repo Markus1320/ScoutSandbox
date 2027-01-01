@@ -1,7 +1,7 @@
 package io.github.markus1320.workflow.blocks;
 
 public class FlakyBlock implements Block<Integer, String>{
-    private int iterations = 0;
+    private int iterations = 1;
 
     @Override
     public String name() {
@@ -11,7 +11,7 @@ public class FlakyBlock implements Block<Integer, String>{
     @Override
     public String run(Integer input) throws Exception {
         if (this.iterations >= input) {
-            this.iterations = 0;
+            this.iterations = 1;
             return "Flaky Block succeded";
         }
         this.iterations ++;
