@@ -14,12 +14,12 @@ public class Validate implements Block<RawTicket, TicketDraft> {
     public TicketDraft run(RawTicket ticket) throws Exception {
         String title = ticket.title().trim();
         if (title.isEmpty()) {
-            throw new BlockException(this.name(), new IllegalArgumentException("Title is empty."));
+            throw new IllegalArgumentException("Title is empty.");
         }
 
         int priority = Integer.parseInt(ticket.priority());
         if(priority < 1 || priority > 5) {
-            throw new BlockException(this.name(), new IllegalArgumentException("Invalid priority: " + priority));
+            throw new IllegalArgumentException("Invalid priority: " + priority);
         }
 
         String email = ticket.email();

@@ -9,7 +9,7 @@ public sealed interface Result<T> {
         try {
             return new Ok<O>(runStep(block, input));
         } catch (BlockException e) {
-            return new Failure<O>(e.getBlockName(), e.toString());
+            return new Failure<O>(e.getBlockName(), e.getMessage());
         }
     }
 }
