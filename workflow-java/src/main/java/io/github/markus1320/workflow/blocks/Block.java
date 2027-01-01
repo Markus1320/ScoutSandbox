@@ -15,8 +15,20 @@ public interface Block<I, O> {
 
             @Override
             public C run(I input) throws Exception {
-                return next.run(first.run(input));
+                O intermediate = runStep(first, input);
+                return runStep(next, intermediate);
             }
         };
     }
+
+    static <I, O> O runStep(Block<I, O> block, I input) throws BlockException {
+        try {
+            return block.run(input);
+        } catch (BlockException e) {
+            throw e;                                   // already has a name
+        } catch (Exception e) {
+            throw new BlockException(block.name(), e); // e is the cause
+        }
+    }
+
 }
