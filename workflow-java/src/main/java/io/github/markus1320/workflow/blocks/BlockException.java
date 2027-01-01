@@ -4,7 +4,7 @@ public class BlockException extends RuntimeException{
     String blockName;
 
     public BlockException(String blockName, Exception e) {
-        super(e.getMessage());
+        super(e.getMessage(), e);
         this.blockName = blockName;
     }
 

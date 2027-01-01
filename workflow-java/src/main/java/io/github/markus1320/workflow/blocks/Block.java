@@ -46,7 +46,7 @@ public interface Block<I, O> {
                     }
                 }
 
-                throw new BlockException(original.name(), error);
+                throw error;
             }
         };
     }
