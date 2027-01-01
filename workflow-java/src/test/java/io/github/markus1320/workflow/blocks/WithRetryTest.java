@@ -26,7 +26,7 @@ public class WithRetryTest {
     public void chainPreservesErrorOrigin() throws Exception {
         Block<String, String> trim = new TrimBlock();
         Block<String, Integer> parseNumber = new ParseNumberBlock();
-        Block<String, Integer> workflow = trim.then(parseNumber);
+        Block<String, Integer> workflow = trim.then(parseNumber).withRetry(2);
 
         Result<Integer> result = Result.runSafe(workflow, "abc");
 
