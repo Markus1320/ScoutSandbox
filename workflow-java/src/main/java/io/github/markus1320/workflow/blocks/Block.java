@@ -21,6 +21,36 @@ public interface Block<I, O> {
         };
     }
 
+    default Block<I, O> withRetry(int attempts) {
+        if(attempts < 1) {
+            throw new IllegalArgumentException("attempts must be at least one");
+        }
+
+        Block<I, O> original = this;
+
+        return new Block<I, O>() {
+            @Override
+            public String name() {
+                return original.name();
+            }
+
+            @Override
+            public O run(I input) throws Exception {
+                Exception error = new Exception();
+
+                for(int i = 0; i < attempts; i++) {
+                    try {
+                        return original.run(input);
+                    } catch (Exception e) {
+                        error = e;
+                    }
+                }
+
+                throw new BlockException(original.name(), error);
+            }
+        };
+    }
+
     static <I, O> O runStep(Block<I, O> block, I input) throws BlockException {
         try {
             return block.run(input);

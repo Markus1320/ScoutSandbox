@@ -12,6 +12,14 @@ public class Main {
 
         printOutput(numberOutput);
         printOutput(letterOutput);
+
+        Block<Integer, String> flaky = new FlakyBlock().withRetry(3);
+
+        Result<String> flakyFailOutput = Result.runSafe(flaky, 3);
+        Result<String> flakySuccessOutput = Result.runSafe(flaky, 2);
+
+        printOutput(flakyFailOutput);
+        printOutput(flakySuccessOutput);
     }
 
     public static <T> void printOutput(Result<T> result) {
@@ -19,6 +27,6 @@ public class Main {
             case Result.Ok<T> r -> r.value().toString();
             case Result.Failure<T> r -> "Block " + r.blockName() + " failed: " + r.error();
         };
-        System.out.println(output);
+        System.out.println(output + "\n");
     }
 }
